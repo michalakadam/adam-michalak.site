@@ -87,6 +87,13 @@
         --mdc-elevated-button-container-color: #1a1a1a;
         --mdc-elevated-button-label-text-color: white;
 
+        /* Overlay and ripple: Material draws neither unless these are set */
+        --mat-button-protected-state-layer-color: rgba(0, 0, 0, 0.87);
+        --mat-button-protected-hover-state-layer-opacity: 0.04;
+        --mat-button-protected-focus-state-layer-opacity: 0.12;
+        --mat-button-protected-pressed-state-layer-opacity: 0.12;
+        --mat-button-protected-ripple-color: rgba(0, 0, 0, 0.1044);
+
         background-color: var(--mdc-elevated-button-container-color);
         color: var(--mdc-elevated-button-label-text-color);
 
