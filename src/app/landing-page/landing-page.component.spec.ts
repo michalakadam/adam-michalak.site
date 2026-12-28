@@ -3,7 +3,7 @@ import { LandingPageComponent } from './landing-page.component';
 type DescriptionPair = [string, string];
 
 function currentDescription(component: LandingPageComponent): DescriptionPair {
-  return [component.secondVerse, component.thirdVerse];
+  return [component.secondVerse(), component.thirdVerse()];
 }
 
 function completeFadeCycle(component: LandingPageComponent): void {
@@ -44,9 +44,9 @@ describe('LandingPageComponent', () => {
 
     component.onDone();
     vi.runAllTimers();
-    expect(component.state).toBe('active');
+    expect(component.state()).toBe('active');
 
     component.onDone();
-    expect(component.state).toBe('inactive');
+    expect(component.state()).toBe('inactive');
   });
 });

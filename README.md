@@ -6,7 +6,7 @@ It is a single-page application built with Angular and Angular Material. Article
 
 ## Development
 
-You need Node.js 22.
+You need Node.js 22, version 22.22.3 or newer.
 
 ```bash
 npm ci
