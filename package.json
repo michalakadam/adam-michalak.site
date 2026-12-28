@@ -8,6 +8,9 @@
     "lint": "ng lint",
     "pretest:e2e": "npm run build",
     "test:e2e": "playwright test",
+    "test": "ng test --watch=false",
+    "test:scripts": "node --test \"scripts/*.test.mjs\"",
+    "check": "npm run test:scripts && npm test && npm run test:e2e",
     "build-articles": "node scripts/build-articles-index.mjs"
   },
   "private": true,
@@ -36,7 +39,9 @@
     "@types/node": "^22.19.11",
     "fast-glob": "^3.3.3",
     "gray-matter": "^4.0.3",
+    "jsdom": "27.4.0",
     "ts-node": "10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "4.1.12"
   }
 }
