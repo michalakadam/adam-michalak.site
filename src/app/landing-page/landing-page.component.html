@@ -5,10 +5,10 @@
             <h1 class="title">
                 I am<br/>
                 <span class="animated-line">
-                    <span class="description" [@fadeOut]="state" (@fadeOut.done)="onDone()">{{secondVerse}}</span>
+                    <span class="description" [@fadeOut]="state()" (@fadeOut.done)="onDone()">{{secondVerse()}}</span>
                 </span>
                 <span class="animated-line">
-                    <span class="description" [@fadeOut]="state">{{thirdVerse}}</span>
+                    <span class="description" [@fadeOut]="state()">{{thirdVerse()}}</span>
                 </span>
             </h1>
         </div>

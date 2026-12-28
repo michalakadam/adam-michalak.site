@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { MatButton } from "@angular/material/button";
 
 import { trigger, state, animate, transition, style } from '@angular/animations';
@@ -22,39 +22,39 @@ export const fadeOut = trigger('fadeOut', [
 })
 export class LandingPageComponent {
 
-  secondVerse = "a staff engineer";
-  thirdVerse = "who thinks in systems.";
+  readonly secondVerse = signal("a staff engineer");
+  readonly thirdVerse = signal("who thinks in systems.");
   private invocationNumber = 0;
-  state = "inactive";
+  readonly state = signal("inactive");
 
   private pickDescription(): void {
     this.invocationNumber++;
     if (this.invocationNumber % 4 === 0) {
-      this.secondVerse = "a staff engineer";
-      this.thirdVerse = "who thinks in systems.";
+      this.secondVerse.set("a staff engineer");
+      this.thirdVerse.set("who thinks in systems.");
     } else if (this.invocationNumber % 4 === 1) {
-      this.secondVerse = "a platform engineer";
-      this.thirdVerse = "scaling how teams ship software.";
+      this.secondVerse.set("a platform engineer");
+      this.thirdVerse.set("scaling how teams ship software.");
     } else if (this.invocationNumber % 4 === 2) {
-      this.secondVerse = "a technical leader";
-      this.thirdVerse = "bridging code, architecture, and organizational design.";
+      this.secondVerse.set("a technical leader");
+      this.thirdVerse.set("bridging code, architecture, and organizational design.");
     } else {
-      this.secondVerse = "a team leader";
-      this.thirdVerse = "building teams that ship with confidence.";
+      this.secondVerse.set("a team leader");
+      this.thirdVerse.set("building teams that ship with confidence.");
     }
   }
 
   onDone() {
-    if (this.state === 'active') {
+    if (this.state() === 'active') {
       // Just finished fading out to inactive, text is now invisible
       // This is the perfect time to change the text content
-      this.state = 'inactive';
+      this.state.set('inactive');
     } else {
       // Just finished fading in to active, text is now visible
       // Start the next cycle by fading out after a delay
       setTimeout(() => {
         this.pickDescription();
-        this.state = 'active';
+        this.state.set('active');
       }, 0);
     }
   }
