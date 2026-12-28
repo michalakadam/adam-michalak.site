@@ -7,9 +7,9 @@ function currentDescription(component: LandingPageComponent): DescriptionPair {
 }
 
 function completeFadeCycle(component: LandingPageComponent): void {
-  component.onDone(null);
+  component.onDone();
   vi.runAllTimers();
-  component.onDone(null);
+  component.onDone();
 }
 
 describe('LandingPageComponent', () => {
@@ -42,11 +42,11 @@ describe('LandingPageComponent', () => {
   it('is active after the text fades in and inactive after it fades out', () => {
     const component = new LandingPageComponent();
 
-    component.onDone(null);
+    component.onDone();
     vi.runAllTimers();
     expect(component.state).toBe('active');
 
-    component.onDone(null);
+    component.onDone();
     expect(component.state).toBe('inactive');
   });
 });

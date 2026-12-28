@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import {RouterLink, RouterLinkActive} from "@angular/router";
 import { DarkModeService } from '../../services/dark-mode.service';
@@ -11,8 +11,8 @@ import { DarkModeService } from '../../services/dark-mode.service';
   imports: [RouterLink, RouterLinkActive],
 })
 export class NavigationComponent {
-  constructor(public darkModeService: DarkModeService) {}
-  
+  readonly darkModeService = inject(DarkModeService);
+
   toggleDarkMode() {
     this.darkModeService.toggleDarkMode();
   }

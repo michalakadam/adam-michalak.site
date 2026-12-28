@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ArticleService } from './article.service';
 import { Observable } from 'rxjs';
 import { ArticleMeta } from './article.model';
@@ -16,9 +16,6 @@ import {AsyncPipe} from "@angular/common";
     ]
 })
 export class ArticlesListComponent {
-    articles$: Observable<ArticleMeta[]>;
-
-    constructor(private articles: ArticleService) {
-        this.articles$ = this.articles.list();
-    }
+    private readonly articles = inject(ArticleService);
+    articles$: Observable<ArticleMeta[]> = this.articles.list();
 }

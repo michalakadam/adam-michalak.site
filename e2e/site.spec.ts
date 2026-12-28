@@ -3,18 +3,18 @@ import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
-type ArticleEntry = {
+interface ArticleEntry {
   title: string;
   slug: string;
   date: string;
   summary?: string;
   file: string;
-};
+}
 
-type Heading = {
+interface Heading {
   level: number;
   text: string;
-};
+}
 
 const assetsDir = path.join(__dirname, '..', 'src', 'assets');
 const articlesDir = path.join(assetsDir, 'articles');

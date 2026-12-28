@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { map, switchMap } from 'rxjs/operators';
 import { ArticleService } from './article.service';
@@ -19,9 +19,9 @@ import { PageNotFoundComponent } from '../page-not-found/page-not-found.componen
     ]
 })
 export class ArticleDetailComponent implements OnInit {
+    private readonly route = inject(ActivatedRoute);
+    private readonly articles = inject(ArticleService);
     article$!: Observable<{ md: string | null }>;
-
-    constructor(private route: ActivatedRoute, private articles: ArticleService) {}
 
     ngOnInit(): void {
         this.article$ = this.route.paramMap.pipe(
