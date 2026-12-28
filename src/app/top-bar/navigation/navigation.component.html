@@ -1,22 +1,19 @@
-<div class="navigation-container">
-    <div class="navigation-link"
-         [routerLink]="['/articles']"
-         routerLinkActive="active"
-         tabindex="0"
-         role="button"
-         aria-pressed="false">
+<nav class="navigation-container">
+    <a class="navigation-link"
+       routerLink="/articles"
+       routerLinkActive="active"
+       ariaCurrentWhenActive="page">
         articles
-    </div>
+    </a>
 
     <a href="https://github.com/michalakadam" target="_blank" rel="noopener">
-        <img id="github-icon" [src]="darkModeService.isDarkMode() ? 'https://i.imgur.com/g9PKmx9.png' : 'https://i.imgur.com/RdN8sOW.png'">
+        <img id="github-icon" alt="GitHub" [src]="darkModeService.isDarkMode() ? '/assets/images/github-dark.png' : '/assets/images/github-light.png'">
     </a>
     <a href="https://www.linkedin.com/in/michalak-adam" target="_blank" rel="noopener">
-        <img id="linkedin-icon" [src]="darkModeService.isDarkMode() ? 'https://i.imgur.com/o1qZCu6.png' : 'https://i.imgur.com/oSRGbzd.png'">
+        <img id="linkedin-icon" alt="LinkedIn" [src]="darkModeService.isDarkMode() ? '/assets/images/linkedin-dark.png' : '/assets/images/linkedin-light.png'">
     </a>
 
-    <label class="dark-mode-toggle" 
-           [attr.aria-label]="darkModeService.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
+    <label class="dark-mode-toggle">
         <input type="checkbox" 
                [checked]="darkModeService.isDarkMode()" 
                (change)="toggleDarkMode()"
@@ -26,4 +23,4 @@
             <span class="icon moon">☾</span>
         </span>
     </label>
-</div>
+</nav>

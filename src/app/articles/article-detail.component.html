@@ -1,1 +1,7 @@
-<markdown [data]="md$ | async"></markdown>
+@if (article$ | async; as article) {
+    @if (article.md !== null) {
+        <markdown [data]="article.md"></markdown>
+    } @else {
+        <app-page-not-found></app-page-not-found>
+    }
+}

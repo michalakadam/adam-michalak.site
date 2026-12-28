@@ -2,15 +2,15 @@
     <!-- Hero section: Centered animated text -->
     <div class="top-section">
         <div class="animated-text">
-            <div class="title">
+            <h1 class="title">
                 I am<br/>
-                <div class="animated-line">
-                    <span class="description" [@fadeOut]="state" (@fadeOut.done)="onDone($event)">{{secondVerse}}</span>
-                </div>
-                <div class="animated-line">
+                <span class="animated-line">
+                    <span class="description" [@fadeOut]="state" (@fadeOut.done)="onDone()">{{secondVerse}}</span>
+                </span>
+                <span class="animated-line">
                     <span class="description" [@fadeOut]="state">{{thirdVerse}}</span>
-                </div>
-            </div>
+                </span>
+            </h1>
         </div>
     </div>
 

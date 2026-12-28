@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { switchMap } from 'rxjs/operators';
+import { map, switchMap } from 'rxjs/operators';
 import { ArticleService } from './article.service';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import {MarkdownComponent} from "ngx-markdown";
 import {AsyncPipe} from "@angular/common";
+import { PageNotFoundComponent } from '../page-not-found/page-not-found.component';
 
 @Component({
     selector: 'app-article-detail',
@@ -13,19 +14,22 @@ import {AsyncPipe} from "@angular/common";
     standalone: true,
     imports: [
         MarkdownComponent,
-        AsyncPipe
+        AsyncPipe,
+        PageNotFoundComponent
     ]
 })
 export class ArticleDetailComponent implements OnInit {
-    md$!: Observable<string>;
-
-    constructor(private route: ActivatedRoute, private articles: ArticleService) {}
+    private readonly route = inject(ActivatedRoute);
+    private readonly articles = inject(ArticleService);
+    article$!: Observable<{ md: string | null }>;
 
     ngOnInit(): void {
-        this.md$ = this.route.paramMap.pipe(
-            switchMap(params => this.articles.get(params.get('slug')!).pipe(
-                switchMap(meta => this.articles.loadMarkdown(meta.file))
-            ))
+        this.article$ = this.route.paramMap.pipe(
+            switchMap(params => this.articles.get(params.get('slug')!)),
+            switchMap(meta => meta
+                ? this.articles.loadMarkdown(meta.file).pipe(map(md => ({ md })))
+                : of({ md: null })
+            )
         );
     }
 }

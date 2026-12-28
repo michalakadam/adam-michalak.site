@@ -44,7 +44,7 @@ export class LandingPageComponent {
     }
   }
 
-  onDone($event: any) {
+  onDone() {
     if (this.state === 'active') {
       // Just finished fading out to inactive, text is now invisible
       // This is the perfect time to change the text content
