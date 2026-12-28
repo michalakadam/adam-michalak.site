@@ -6,6 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "lint": "ng lint",
+    "pretest:e2e": "ng build --configuration production",
+    "test:e2e": "playwright test",
     "build-articles": "node scripts/build-articles-index.mjs"
   },
   "private": true,
@@ -30,6 +32,7 @@
     "@angular/cli": "21.1.4",
     "@angular/compiler-cli": "21.1.5",
     "@angular/language-service": "21.1.5",
+    "@playwright/test": "1.66.1",
     "@types/node": "^22.19.11",
     "fast-glob": "^3.3.3",
     "gray-matter": "^4.0.3",
