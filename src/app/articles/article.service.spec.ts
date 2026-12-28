@@ -45,6 +45,20 @@ describe('ArticleService', () => {
     expect(article).toEqual(articles[1]);
   });
 
+  it('returns undefined for a slug that is not in the index', () => {
+    let completed = false;
+    let article: ArticleMeta | undefined = articles[0];
+    service.get('missing-article').subscribe({
+      next: meta => (article = meta),
+      complete: () => (completed = true),
+    });
+
+    http.expectOne(INDEX_URL).flush(articles);
+
+    expect(completed).toBe(true);
+    expect(article).toBeUndefined();
+  });
+
   describe('loadMarkdown', () => {
     function markdownFrom(source: string): string | undefined {
       let markdown: string | undefined;

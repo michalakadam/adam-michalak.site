@@ -197,9 +197,15 @@ test('Dark mode can be switched and is remembered', async ({ page }) => {
 });
 
 test('Unknown address shows the not-found page', async ({ page }) => {
-  await page.goto('/foo/bar');
+  for (const address of ['/foo/bar', '/articles/does-not-exist']) {
+    await test.step(address, async () => {
+      await page.goto(address);
 
-  await expect(page.getByText('Unfortunately this page does not exist.')).toBeVisible();
+      await expect(page.getByText('Unfortunately this page does not exist.')).toBeVisible();
+      await expect(page).toHaveURL(new RegExp(`${address}$`));
+      await expect(page.locator('markdown')).toHaveCount(0);
+    });
+  }
 });
 
 test('Pages fit a phone screen', async ({ page }) => {

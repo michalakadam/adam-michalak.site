@@ -18,14 +18,9 @@ export class ArticleService {
         return this.index$; // already sorted by the script
     }
 
-    get(slug: string) {
+    get(slug: string): Observable<ArticleMeta | undefined> {
         return this.index$.pipe(
-            map(list => {
-                const meta = list.find(a => a.slug === slug);
-                if (!meta) throw new Error('Article not found');
-                // load raw markdown by original filename
-                return meta;
-            })
+            map(list => list.find(a => a.slug === slug))
         );
     }
 
