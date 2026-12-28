@@ -108,9 +108,12 @@ test('Navigation moves between home, the list and an article', async ({ page }) 
   await expect(page.locator('a[href="https://github.com/michalakadam"]')).toHaveCount(1);
   await expect(page.locator('a[href="https://www.linkedin.com/in/michalak-adam"]')).toHaveCount(1);
 
-  await page.locator('.navigation-link').click();
+  const articlesLink = page.getByRole('link', { name: 'articles', exact: true });
+  await articlesLink.focus();
+  await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/articles$/);
   await expect(page.locator('.navigation-link')).toHaveClass(/\bactive\b/);
+  await expect(articlesLink).toHaveAttribute('aria-current', 'page');
 
   await page.locator('.article-link').first().click();
   await expect(page).toHaveURL(new RegExp(`/articles/${articles[0].slug}$`));
@@ -120,7 +123,7 @@ test('Navigation moves between home, the list and an article', async ({ page }) 
   await expect(page).toHaveURL(/\/articles$/);
   await expect(page.locator('.articles-list')).toBeVisible();
 
-  await page.locator('.name').click();
+  await page.getByRole('link', { name: 'Adam Michalak', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('.navigation-link')).not.toHaveClass(/\bactive\b/);
 });

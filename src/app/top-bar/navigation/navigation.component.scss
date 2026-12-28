@@ -3,26 +3,22 @@
 .navigation-container {
     display: flex;
     margin-top: 8px;
-    @media screen and (max-width: $mobile-large) {
-        margin-top: 6px;
-    }
-}
-
-div {
-    cursor: pointer;
     font-weight: bold;
     color: $text-color-light;
-    
+
     :host-context(body.dark-mode) & {
         color: $text-color-dark;
     }
-    
+
     @media screen and (max-width: $mobile-large) {
+        margin-top: 6px;
         font-size: 14px;
     }
 }
 
 .navigation-link {
+    color: inherit;
+    text-decoration: none;
     margin-right: 20px;
     @media screen and (max-width: $mobile-large) {
         margin-right: 15px;
@@ -106,6 +102,15 @@ img:hover {
                     transform: translateX(22px);
                 }
             }
+        }
+    }
+    
+    input:focus-visible + .slider {
+        outline: 2px solid $border-color-light;
+        outline-offset: 2px;
+
+        :host-context(body.dark-mode) & {
+            outline-color: $border-color-dark;
         }
     }
     
