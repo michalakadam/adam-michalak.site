@@ -9,10 +9,11 @@ import { describe, it } from 'node:test';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const script = path.join(repoRoot, 'scripts', 'build-articles-index.mjs');
 const committedDir = path.join(repoRoot, 'src', 'assets', 'articles');
-const FILE_MTIME = new Date('2026-02-03T12:00:00Z');
+const DEFAULT_FILE_DATE = '2026-02-03';
 
 // Runs the script in a temporary project holding the given article files and returns the generated index.
-function buildIndex(files) {
+// The script falls back to the modification date of a file, so fileDates sets it by file name.
+function buildIndex(files, fileDates = {}) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'articles-'));
   try {
     const dir = path.join(temp, 'src', 'assets', 'articles');
@@ -20,7 +21,8 @@ function buildIndex(files) {
     for (const [name, content] of Object.entries(files)) {
       const file = path.join(dir, name);
       fs.writeFileSync(file, content);
-      fs.utimesSync(file, FILE_MTIME, FILE_MTIME);
+      const modified = new Date(`${fileDates[name] ?? DEFAULT_FILE_DATE}T12:00:00Z`);
+      fs.utimesSync(file, modified, modified);
     }
     execFileSync(process.execPath, [script], { cwd: temp, stdio: 'pipe' });
     return JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
@@ -36,10 +38,9 @@ function normalizeEntry(entry) {
   );
 }
 
-function comparable(entries) {
-  return entries
-    .map(({ title, slug, summary, file }) => normalizeEntry({ title, slug, summary, file }))
-    .sort((a, b) => a.file.localeCompare(b.file));
+// Articles from the same day may come in any order, so entries are compared by file name.
+function sortedByFile(entries) {
+  return entries.map(normalizeEntry).sort((a, b) => a.file.localeCompare(b.file));
 }
 
 describe('build-articles-index', () => {
@@ -64,10 +65,18 @@ describe('build-articles-index', () => {
     );
     const committed = JSON.parse(fs.readFileSync(path.join(committedDir, 'index.json'), 'utf8'));
 
+    const committedDates = committed.map(({ date }) => date);
+    const datesByFile = Object.fromEntries(committed.map(({ file, date }) => [file, date]));
+
     assert.deepEqual(
-      comparable(buildIndex(files)),
-      comparable(committed),
+      sortedByFile(buildIndex(files, datesByFile)),
+      sortedByFile(committed),
       'src/assets/articles/index.json is out of date. Run npm run build-articles.',
+    );
+    assert.deepEqual(
+      committedDates,
+      committedDates.toSorted().reverse(),
+      'src/assets/articles/index.json does not list the newest article first. Run npm run build-articles.',
     );
   });
 });
