@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
 interface ArticleEntry {
@@ -21,6 +21,17 @@ const articlesDir = path.join(assetsDir, 'articles');
 const articles: ArticleEntry[] = JSON.parse(
   readFileSync(path.join(articlesDir, 'index.json'), 'utf8'),
 );
+
+// Resolves once every matching image has loaded, so a missing file fails the test.
+async function expectImagesToLoad(images: Locator): Promise<void> {
+  await expect
+    .poll(() =>
+      images.evaluateAll(elements =>
+        elements.every(element => (element as HTMLImageElement).naturalWidth > 0),
+      ),
+    )
+    .toBe(true);
+}
 
 const headingSelector = 'h1, h2, h3, h4, h5, h6';
 
@@ -85,6 +96,9 @@ test('Home introduces the author and rotates the hero text', async ({ page }) =>
   await expect
     .poll(() => descriptions.allTextContents(), { timeout: 10_000 })
     .toEqual(['a technical leader', 'bridging code, architecture, and organizational design.']);
+
+  await expect(page.locator('img')).toHaveCount(3);
+  await expectImagesToLoad(page.locator('img'));
 });
 
 test('Resume button downloads the CV', async ({ page, request }) => {
@@ -162,11 +176,7 @@ test('Every article renders its Markdown', async ({ page }) => {
       const expectedImageCount = (body.match(/!\[/g) ?? []).length;
       const images = page.locator('markdown img');
       await expect(images).toHaveCount(expectedImageCount);
-      for (let index = 0; index < expectedImageCount; index++) {
-        await expect
-          .poll(() => images.nth(index).evaluate(image => (image as HTMLImageElement).naturalWidth))
-          .toBeGreaterThan(0);
-      }
+      await expectImagesToLoad(images);
 
       const renderedText = (await page.locator('markdown').textContent()) ?? '';
       for (const markup of ['**', '](', 'slug:']) {
@@ -193,6 +203,7 @@ test('Dark mode can be switched and is remembered', async ({ page }) => {
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(26, 26, 26)');
   await expect(page.locator('markdown h1')).toHaveCSS('color', 'rgb(224, 224, 224)');
   await expect(githubIcon).not.toHaveAttribute('src', lightIconSource ?? '');
+  await expectImagesToLoad(page.locator('#github-icon, #linkedin-icon'));
 
   await page.reload();
   await expect(page.getByRole('checkbox', { name: 'Dark mode toggle' })).toBeChecked();
