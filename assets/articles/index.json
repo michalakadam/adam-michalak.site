@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Unconscious Competence",
+    "slug": "unconscious-competence",
+    "date": "2026-03-21",
+    "summary": "The neurobiology of translating deliberate practice into effortless attention",
+    "file": "unconscious_competence.md"
+  },
+  {
+    "title": "Professional Excellence",
+    "slug": "professional-excellence",
+    "date": "2026-03-15",
+    "summary": "What Aristotle can teach us about producing quality output",
+    "file": "professional-excellence.md"
+  },
+  {
+    "title": "The Constructive Principle",
+    "slug": "constructive-principle",
+    "date": "2026-02-15",
+    "summary": "An action-oriented ethic for building yourself and the systems you touch",
+    "file": "constructive-principle.md"
+  },
+  {
+    "title": "Turning effort into the reward",
+    "slug": "turning-effort-into-reward",
+    "date": "2025-09-14",
+    "summary": "Sustainable productivity system",
+    "file": "sustainable-pleasure-effort-loop.md"
+  },
+  {
+    "title": "Projects with deep research",
+    "slug": "projects-with-deep-research",
+    "date": "2025-09-07",
+    "summary": "ChatGPT workflow for accurate responses",
+    "file": "projects-with-deep-research.md"
+  }
+]
